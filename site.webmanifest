@@ -1,0 +1,26 @@
+{
+  "name": "QALLIX — مركز تحكم واتساب محلي",
+  "short_name": "QALLIX",
+  "description": "مركز تحكم محلي لواتساب: داشبورد على localhost:3000، أرشفة SQLite، وسائط، أجوبة AI وإدارة جلسات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060a11",
+  "theme_color": "#060a11",
+  "icons": [
+    {
+      "src": "assets/img/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

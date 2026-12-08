@@ -1,0 +1,172 @@
+/* ============ QALLIX Liquid Glass ============
+   Premium frosted surfaces layered over a slow aurora field.
+   This file only decorates; layout and behaviour stay in style.css. */
+
+:root {
+  --liquid-radius: 26px;
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --glass-line: rgba(255, 255, 255, 0.14);
+  --glass-line-strong: rgba(255, 255, 255, 0.24);
+  --glow: #55e6b8;
+  --glow-2: #7aa8ff;
+  --shadow-glass: 0 24px 60px -28px rgba(0, 0, 0, 0.75), 0 2px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+html { background: #05080b; }
+
+body {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(1100px 620px at 12% -10%, rgba(85, 230, 184, 0.16), transparent 62%),
+    radial-gradient(900px 560px at 88% 4%, rgba(122, 168, 255, 0.15), transparent 60%),
+    radial-gradient(760px 520px at 50% 110%, rgba(180, 120, 255, 0.10), transparent 62%),
+    linear-gradient(180deg, #060b0f 0%, #070d12 45%, #04070a 100%);
+  background-attachment: fixed;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 46vw;
+  height: 46vw;
+  min-width: 320px;
+  min-height: 320px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: liquid-drift 26s ease-in-out infinite alternate;
+}
+body::before { top: -14vw; inset-inline-start: -12vw; background: radial-gradient(circle at 40% 40%, rgba(85, 230, 184, 0.42), transparent 66%); }
+body::after { bottom: -18vw; inset-inline-end: -14vw; background: radial-gradient(circle at 60% 60%, rgba(122, 168, 255, 0.36), transparent 66%); animation-delay: -13s; }
+
+@keyframes liquid-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(4vw, 3vw, 0) scale(1.12); }
+}
+
+/* Frosted chrome */
+.site-header,
+.navbar {
+  background: linear-gradient(180deg, rgba(10, 17, 22, 0.82), rgba(10, 17, 22, 0.58));
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid var(--glass-line);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.9);
+}
+
+.brand img,
+.logo {
+  filter: drop-shadow(0 0 14px rgba(85, 230, 184, 0.45));
+  border-radius: 14px;
+}
+
+/* Glass cards */
+.card,
+.callout,
+.faq-item,
+.panel,
+.hero-badge,
+.metric-card {
+  position: relative;
+  background: linear-gradient(155deg, var(--glass-strong), var(--glass) 58%, rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--glass-line);
+  border-radius: var(--liquid-radius);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow-glass);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card::after,
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.02) 40%, rgba(85, 230, 184, 0.32));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--glass-line-strong);
+}
+
+.hero {
+  position: relative;
+  border-radius: 32px;
+  background:
+    radial-gradient(900px 420px at 20% 0%, rgba(85, 230, 184, 0.14), transparent 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Buttons that feel like polished glass */
+.btn {
+  border-radius: 16px;
+  border: 1px solid var(--glass-line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.8);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--glass-line-strong); box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.85); }
+.btn--primary {
+  background: linear-gradient(135deg, var(--glow), var(--glow-2));
+  border-color: transparent;
+  color: #04120e;
+  font-weight: 700;
+  box-shadow: 0 18px 40px -18px rgba(85, 230, 184, 0.6);
+}
+.btn--primary:hover { box-shadow: 0 22px 54px -18px rgba(122, 168, 255, 0.7); }
+
+/* Badges, chips, inputs */
+.badge, .hero-badge {
+  border-radius: 999px;
+  border: 1px solid rgba(85, 230, 184, 0.32);
+  background: rgba(85, 230, 184, 0.1);
+  color: #b8ffe8;
+}
+
+input, textarea, select {
+  background: rgba(6, 12, 16, 0.55);
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: rgba(85, 230, 184, 0.55);
+  box-shadow: 0 0 0 4px rgba(85, 230, 184, 0.12);
+}
+
+/* Footer */
+.site-footer, .footer {
+  border-top: 1px solid var(--glass-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* Hero logo halo */
+.hero-visual img, .hero img {
+  filter: drop-shadow(0 24px 60px rgba(85, 230, 184, 0.28));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}

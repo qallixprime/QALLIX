@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/QALLIX/">
+<title>QALLIX — ربط رقم واتساب</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/liquid.css">
+<link rel="stylesheet" href="assets/css/liquid-fx.css">
+<style>
+body{min-height:100vh;display:grid;place-items:center;padding:24px}
+.launcher{max-width:560px;width:100%;text-align:center;padding:40px 28px;border-radius:26px}
+.launcher img{width:84px;height:84px;filter:drop-shadow(0 0 24px rgba(85,230,184,.5))}
+.launcher h1{font-size:26px;margin:18px 0 8px}
+.launcher p{color:var(--muted);line-height:1.9}
+.launcher .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.launcher input{flex:1;min-width:220px;direction:ltr}
+.launcher a.btn{text-decoration:none}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main class="launcher card">
+  <img src="assets/img/logo.svg" alt="QALLIX">
+  <h1>ربط رقم واتساب</h1>
+  <p id="status">جارٍ البحث عن البوت على هذا الجهاز…</p>
+  <div id="actions" class="hidden">
+    <p>لم أجد البوت تلقائيًا. الصق رابط البوت (نفق HTTPS) ثم أعد المحاولة، أو افتح الصفحة من جهاز البوت.</p>
+    <div class="row"><input id="api" dir="ltr" placeholder="https://your-tunnel-url" inputmode="url"><button class="btn btn--primary" id="save">ربط</button></div>
+    <div class="row"><a class="btn" href="http://127.0.0.1:3000/portal" id="local">فتح من جهاز البوت</a><a class="btn" href="index.html">العودة للموقع</a></div>
+  </div>
+</main>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var saved = '';
+  try { saved = localStorage.getItem('qallix.api') || ''; } catch(e) {}
+  var fromQuery = params.get('api') || '';
+  if (fromQuery) { try { localStorage.setItem('qallix.api', fromQuery); } catch(e) {} }
+  var candidates = [
+    fromQuery, saved,
+    (location.protocol === 'http:' || location.protocol === 'https:') && !/github\.io$/.test(location.host) ? location.origin : '',
+    'http://127.0.0.1:3000',
+    'https://recording-alpine-flooring-tooth.trycloudflare.com'
+  ].filter(Boolean);
+  function ping(base){
+    return new Promise(function(resolve){
+      var ctrl = new AbortController();
+      var t = setTimeout(function(){ ctrl.abort(); }, 2200);
+      fetch(String(base).replace(/\/+$/,'') + '/api/public/status', { signal: ctrl.signal, cache: 'no-store' })
+        .then(function(r){ clearTimeout(t); resolve(r.ok); })
+        .catch(function(){ clearTimeout(t); resolve(false); });
+    });
+  }
+  (async function(){
+    var tried = [];
+    for (var i=0;i<candidates.length;i++){
+      var base = candidates[i];
+      if (tried.indexOf(base) !== -1) continue;
+      tried.push(base);
+      if (await ping(base)) { location.replace(String(base).replace(/\/+$/,'') + '/portal'); return; }
+    }
+    document.getElementById('status').textContent = 'البوت غير متاح من هذا المتصفح الآن.';
+    document.getElementById('actions').classList.remove('hidden');
+  })();
+  document.getElementById('save').addEventListener('click', function(){
+    var v = document.getElementById('api').value.trim();
+    if (!v) return;
+    try { localStorage.setItem('qallix.api', v); } catch(e) {}
+    location.href = 'link.html?api=' + encodeURIComponent(v);
+  });
+})();
+</script>
+</body>
+</html>

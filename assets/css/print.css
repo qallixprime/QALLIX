@@ -1,0 +1,192 @@
+/* QALLIX — print stylesheet
+   Loaded with media="print"; keeps documentation readable on paper. */
+
+@page {
+  margin: 16mm 14mm;
+}
+
+:root {
+  --bg: #fff;
+  --surface: #fff;
+  --text: #111;
+  --muted: #444;
+}
+
+html,
+body {
+  background: #fff !important;
+  color: #111 !important;
+  font-size: 11pt;
+  line-height: 1.55;
+}
+
+body {
+  background-image: none !important;
+}
+
+a {
+  color: #0b5d6b !important;
+  text-decoration: underline;
+}
+
+a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: 8pt;
+  color: #555;
+  word-break: break-all;
+}
+
+.site-header,
+.site-nav,
+.nav-toggle,
+.lang-toggle,
+.header-actions,
+.to-top,
+.copy-btn,
+.skip-link,
+.site-footer,
+.cta-band,
+.btn,
+.mock,
+.panel,
+.feature__visual,
+.footer-grid,
+.footer-bottom {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: none;
+}
+
+main {
+  padding: 0;
+}
+
+.section,
+.hero,
+.page-hero {
+  padding-block: 1rem;
+  border: 0;
+  background: none !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: #000 !important;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h1 {
+  font-size: 22pt;
+}
+
+h2 {
+  font-size: 15pt;
+  margin-top: 1.2em;
+}
+
+h3 {
+  font-size: 12.5pt;
+}
+
+p,
+li,
+td,
+th,
+.callout,
+.faq-answer {
+  color: #222 !important;
+}
+
+.card,
+.callout,
+.table-wrap,
+details.faq-item {
+  border: 1px solid #bbb !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+.grid,
+.split,
+.feature,
+.steps {
+  display: block !important;
+}
+
+.card,
+.step {
+  margin-bottom: 0.6rem;
+  break-inside: avoid;
+}
+
+table {
+  font-size: 9.5pt;
+}
+
+th {
+  background: #eee !important;
+  color: #000 !important;
+}
+
+pre {
+  border: 1px solid #bbb;
+  background: #f6f6f6 !important;
+  color: #111 !important;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 0.6rem;
+  font-size: 8.5pt;
+}
+
+pre .c,
+pre .p,
+pre .s {
+  color: #111;
+}
+
+code {
+  background: #f2f2f2 !important;
+  border-color: #ccc !important;
+  color: #111 !important;
+}
+
+details.faq-item > summary::after {
+  display: none;
+}
+
+details.faq-item > summary {
+  padding-inline-end: 0;
+}
+
+details.faq-item:not([open]) .faq-answer {
+  display: block;
+}
+
+.badge {
+  border: 1px solid #999 !important;
+  color: #111 !important;
+  background: #fff !important;
+}
+
+.cmd {
+  grid-template-columns: 26% 58% 16%;
+  border-bottom: 1px solid #ddd;
+}
+
+.cmd__name {
+  color: #000 !important;
+}
+
+.cmd-group {
+  break-inside: auto;
+}
+
+.anchor-target {
+  scroll-margin-top: 0;
+}

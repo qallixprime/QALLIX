@@ -1,0 +1,71 @@
+/* Motion layer for QALLIX liquid glass: ripples, glows, floaters. */
+
+.liquid-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), rgba(85, 230, 184, 0.25) 45%, transparent 70%);
+  transform: scale(0);
+  animation: liquid-ripple 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  mix-blend-mode: screen;
+}
+@keyframes liquid-ripple {
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+.btn, button, .button { position: relative; overflow: hidden; }
+
+/* Shimmer layers must never extend the page: clip them to the glass card. */
+.card, .panel, .hero, .metric-card { overflow: clip; }
+
+/* Hover shimmer that travels across glass surfaces */
+.card::before,
+.panel::before,
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, transparent 60%);
+  transform: translateX(-60%) rotate(2deg);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.card:hover::before,
+.panel:hover::before,
+.hero:hover::before { opacity: 1; transform: translateX(45%) rotate(2deg); }
+
+/* Reveal polish */
+[data-reveal] { will-change: opacity, transform; }
+
+/* Floating badges in hero */
+.hero-facts li, .badge, .hero-badge {
+  animation: liquid-float 6s ease-in-out infinite;
+}
+.hero-facts li:nth-child(2n) { animation-delay: -2s; }
+.hero-facts li:nth-child(3n) { animation-delay: -4s; }
+@keyframes liquid-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Touch feedback for mobile */
+@media (hover: none) {
+  .card:active, .panel:active, .btn:active {
+    transform: scale(0.985);
+    transition: transform 0.18s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-ripple, .hero-facts li, .badge, .hero-badge { animation: none; }
+  .card::before, .panel::before, .hero::before { display: none; }
+}
+
+/* Live API chip (site ↔ local bot) */
+.qallix-live{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);font-size:13px;color:#cfe9e2;white-space:nowrap}
+.qallix-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#8aa0a8;box-shadow:0 0 10px rgba(138,160,168,.6)}
+.qallix-live[data-state="online"]{border-color:rgba(85,230,184,.45);color:#b8ffe8}
+.qallix-live[data-state="online"]::before{background:#55e6b8;box-shadow:0 0 12px rgba(85,230,184,.8)}
+.qallix-live[data-state="offline"]::before{background:#ff9a99;box-shadow:0 0 10px rgba(255,154,153,.7)}
+@media(max-width:760px){.qallix-live{display:none}}

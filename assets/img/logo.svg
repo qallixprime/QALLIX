@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="qallixLogoTitle qallixLogoDesc">
+  <title id="qallixLogoTitle">QALLIX</title>
+  <desc id="qallixLogoDesc">شعار QALLIX: حلقة حرف Q على شكل عقدة محادثة محلية.</desc>
+  <defs>
+    <linearGradient id="qallixGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="qallixPlate" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#101a2b"/>
+      <stop offset="1" stop-color="#070c14"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#qallixPlate)" stroke="url(#qallixGrad)" stroke-width="2"/>
+  <path d="M32 13a19 19 0 1 1-13.44 5.56" fill="none" stroke="url(#qallixGrad)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M38.5 38.5 51 51" fill="none" stroke="url(#qallixGrad)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="47" cy="17" r="3.2" fill="#22d3ee"/>
+  <circle cx="17" cy="47" r="2.4" fill="#8b5cf6"/>
+</svg>

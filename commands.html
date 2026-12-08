@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/QALLIX/">
+  <title>أوامر QALLIX — مرجع كامل للأوامر</title>
+  <meta name="description" content="كل أوامر QALLIX بالعربية مع بحث سريع: التنزيل، الملصقات، الذكاء الاصطناعي، الرسائل والحالات، والمجموعات.">
+  <meta name="theme-color" content="#060a11">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QALLIX">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="أوامر QALLIX — مرجع كامل للأوامر">
+  <meta property="og:description" content="كل أوامر QALLIX بالعربية مع بحث سريع: التنزيل، الملصقات، الذكاء الاصطناعي، الرسائل والحالات، والمجموعات.">
+  <meta property="og:image" content="assets/img/logo.svg">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/liquid.css">
+<link rel="stylesheet" href="assets/css/liquid-fx.css">
+<script defer src="assets/js/liquid.js"></script>
+<script defer src="assets/js/api.js"></script>
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+  <script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="QALLIX — الصفحة الرئيسية">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="brand-text"><strong>QALLIX</strong><small data-i18n="brand.tag">مساعدك على واتساب</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
+        <ul>
+            <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+            <li><a href="features.html" data-i18n="nav.features">المميزات</a></li>
+            <li><a href="daily.html">الاستخدام اليومي</a></li>
+            <li><a href="commands.html" aria-current="page" data-i18n="nav.commands">الأوامر</a></li>
+            <li><a href="faq.html" data-i18n="nav.faq">الأسئلة</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">تواصل</a></li>
+            <li><a href="link.html">ربط بوت فرعي</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <span class="qallix-live" data-qallix-status>جارٍ الاتصال…</span>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="تبديل لغة الواجهة إلى الإنجليزية" aria-pressed="false" title="تبديل اللغة">EN</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة"><span class="ic ic-menu" aria-hidden="true"></span></button>
+        <a class="btn btn--primary" href="link.html">ربط رقمك</a>
+      </div>
+    </div>
+  </header>
+
+<main id="main">
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <div>
+          <p class="eyebrow">مرجع الأوامر</p>
+          <h1>كل أوامر QALLIX</h1>
+          <p class="lead">تعمل الأوامر بنقطة أو بدونها، وبالعربي أو الإنجليزي حسب طلبك. اكتب الأمر في المحادثة مع البوت، وأضف ما يطلبه من نص أو رابط.</p>
+        </div>
+      </div>
+      <div class="search-box" role="search">
+        <label class="sr-only" for="cmd-search">ابحث في الأوامر</label>
+        <input id="cmd-search" type="search" placeholder="ابحث باسم الأمر أو وظيفته…" autocomplete="off">
+      </div>
+      <p class="small muted" id="cmd-count" aria-live="polite"></p>
+      
+      <section class="cmd-group" data-group="الأساسيات">
+        <h2>الأساسيات</h2>
+        <div class="grid grid--3">
+          <article class="card cmd-card" data-search=".menu / .help قائمة الأوامر الكاملة"><code>.menu / .help</code><p>قائمة الأوامر الكاملة</p></article>
+          <article class="card cmd-card" data-search=".ping سرعة استجابة البوت"><code>.ping</code><p>سرعة استجابة البوت</p></article>
+          <article class="card cmd-card" data-search=".uptime مدة التشغيل"><code>.uptime</code><p>مدة التشغيل</p></article>
+          <article class="card cmd-card" data-search=".health حالة الجلسة"><code>.health</code><p>حالة الجلسة</p></article>
+          <article class="card cmd-card" data-search=".info معلومات مختصرة عن البوت"><code>.info</code><p>معلومات مختصرة عن البوت</p></article>
+          <article class="card cmd-card" data-search=".time الوقت الحالي"><code>.time</code><p>الوقت الحالي</p></article>
+          <article class="card cmd-card" data-search=".myid معرّفك في المحادثة"><code>.myid</code><p>معرّفك في المحادثة</p></article>
+          <article class="card cmd-card" data-search=".coin رصيد نقاطك"><code>.coin</code><p>رصيد نقاطك</p></article>
+          <article class="card cmd-card" data-search=".sub الباقات والاشتراك"><code>.sub</code><p>الباقات والاشتراك</p></article>
+          <article class="card cmd-card" data-search=".subnow استبدال النقاط بباقة"><code>.subnow</code><p>استبدال النقاط بباقة</p></article>
+          <article class="card cmd-card" data-search=".who 2010xxxxxxxx معلومات عامة عن رقم"><code>.who 2010xxxxxxxx</code><p>معلومات عامة عن رقم</p></article>
+        </div>
+      </section>
+
+      <section class="cmd-group" data-group="التنزيل">
+        <h2>التنزيل</h2>
+        <div class="grid grid--3">
+          <article class="card cmd-card" data-search=".yt ‏الرابط تنزيل فيديو يوتيوب"><code>.yt ‏الرابط</code><p>تنزيل فيديو يوتيوب</p></article>
+          <article class="card cmd-card" data-search=".yt m ‏الرابط أو الاسم صوت أو قائمة أغاني"><code>.yt m ‏الرابط أو الاسم</code><p>صوت أو قائمة أغاني</p></article>
+          <article class="card cmd-card" data-search=".tik ‏الرابط فيديو تيك توك"><code>.tik ‏الرابط</code><p>فيديو تيك توك</p></article>
+          <article class="card cmd-card" data-search=".insta ‏الرابط ريلز أو فيديو إنستجرام"><code>.insta ‏الرابط</code><p>ريلز أو فيديو إنستجرام</p></article>
+          <article class="card cmd-card" data-search=".face ‏الرابط فيديو فيسبوك"><code>.face ‏الرابط</code><p>فيديو فيسبوك</p></article>
+        </div>
+      </section>
+
+      <section class="cmd-group" data-group="الصور والوسائط">
+        <h2>الصور والوسائط</h2>
+        <div class="grid grid--3">
+          <article class="card cmd-card" data-search=".sticker ملصق من صورة أو نص"><code>.sticker</code><p>ملصق من صورة أو نص</p></article>
+          <article class="card cmd-card" data-search=".qr ‏النص رمز qr لأي نص أو رابط"><code>.qr ‏النص</code><p>رمز QR لأي نص أو رابط</p></article>
+          <article class="card cmd-card" data-search=".ascii ‏الاسم كتابة الاسم برموز"><code>.ascii ‏الاسم</code><p>كتابة الاسم برموز</p></article>
+          <article class="card cmd-card" data-search=".prof الصورة الشخصية"><code>.prof</code><p>الصورة الشخصية</p></article>
+          <article class="card cmd-card" data-search=".vv إعادة إرسال وسائط عادية"><code>.vv</code><p>إعادة إرسال وسائط عادية</p></article>
+          <article class="card cmd-card" data-search=".fmedia إعادة إرسال المرفق"><code>.fmedia</code><p>إعادة إرسال المرفق</p></article>
+          <article class="card cmd-card" data-search=".react ❤️ تفاعل واحد بالرد"><code>.react ❤️</code><p>تفاعل واحد بالرد</p></article>
+          <article class="card cmd-card" data-search=".exif بيانات الصورة"><code>.exif</code><p>بيانات الصورة</p></article>
+        </div>
+      </section>
+
+      <section class="cmd-group" data-group="الرسائل والحالات">
+        <h2>الرسائل والحالات</h2>
+        <div class="grid grid--3">
+          <article class="card cmd-card" data-search=".msgdel الرسائل المحذوفة المحفوظة"><code>.msgdel</code><p>الرسائل المحذوفة المحفوظة</p></article>
+          <article class="card cmd-card" data-search=".story حالة وصلت للجلسة"><code>.story</code><p>حالة وصلت للجلسة</p></article>
+          <article class="card cmd-card" data-search=".xmsg إرسال نص عادي دون انتحال"><code>.xmsg</code><p>إرسال نص عادي دون انتحال</p></article>
+          <article class="card cmd-card" data-search=".repreat ‏النص ‏العدد تكرار نص في رسالة واحدة"><code>.repreat ‏النص ‏العدد</code><p>تكرار نص في رسالة واحدة</p></article>
+          <article class="card cmd-card" data-search=".boom ‏النص ‏العدد تكرار برسائل لنفسك"><code>.boom ‏النص ‏العدد</code><p>تكرار برسائل لنفسك</p></article>
+          <article class="card cmd-card" data-search=".stopboom إيقاف التكرار"><code>.stopboom</code><p>إيقاف التكرار</p></article>
+        </div>
+      </section>
+
+      <section class="cmd-group" data-group="الذكاء الاصطناعي">
+        <h2>الذكاء الاصطناعي</h2>
+        <div class="grid grid--3">
+          <article class="card cmd-card" data-search=".ai ‏سؤالك إجابة مباشرة"><code>.ai ‏سؤالك</code><p>إجابة مباشرة</p></article>
+          <article class="card cmd-card" data-search=".translate ‏ar ‏النص ترجمة نص"><code>.translate ‏ar ‏النص</code><p>ترجمة نص</p></article>
+          <article class="card cmd-card" data-search=".summarize تلخيص المحادثة"><code>.summarize</code><p>تلخيص المحادثة</p></article>
+        </div>
+      </section>
+
+      <section class="cmd-group" data-group="الربط والمجموعات">
+        <h2>الربط والمجموعات</h2>
+        <div class="grid grid--3">
+          <article class="card cmd-card" data-search=".loginbot ‏الرقم ربط رقم تملكه"><code>.loginbot ‏الرقم</code><p>ربط رقم تملكه</p></article>
+          <article class="card cmd-card" data-search=".mysessions جلساتك فقط"><code>.mysessions</code><p>جلساتك فقط</p></article>
+          <article class="card cmd-card" data-search=".logoutbot ‏الرقم خروج رقم تملكه"><code>.logoutbot ‏الرقم</code><p>خروج رقم تملكه</p></article>
+          <article class="card cmd-card" data-search=".groupinfo معلومات الجروب"><code>.groupinfo</code><p>معلومات الجروب</p></article>
+          <article class="card cmd-card" data-search=".grouplink رابط الجروب إن سُمح"><code>.grouplink</code><p>رابط الجروب إن سُمح</p></article>
+        </div>
+      </section>
+      <p class="small muted mt-3">أوامر الإدارة العامة (مثل بيانات الحسابات والإحصاءات الإدارية) ليست ضمن أوامر المستخدم. للاستفسار: <a href="contact.html">تواصل معنا</a>.</p>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var input=document.getElementById('cmd-search'),cards=[].slice.call(document.querySelectorAll('.cmd-card')),groups=[].slice.call(document.querySelectorAll('.cmd-group')),count=document.getElementById('cmd-count');
+    function apply(){
+      var q=(input.value||'').trim().toLowerCase(),shown=0;
+      cards.forEach(function(card){var hit=!q||card.getAttribute('data-search').indexOf(q)>=0;card.hidden=!hit;if(hit)shown++;});
+      groups.forEach(function(group){group.hidden=![].some.call(group.querySelectorAll('.cmd-card'),function(c){return !c.hidden;});});
+      count.textContent=q?('النتائج: '+shown):('');
+    }
+    if(input){input.addEventListener('input',apply);apply();}
+  })();
+  </script>
+  <div class="cta-band">
+      <div class="container cta-band__inner">
+        <div>
+          <h2>جاهز تجرب QALLIX على رقمك؟</h2>
+          <p>افتح صفحة الربط، أدخل رقمك، وأكمل الكود أو امسح رمز QR — في دقيقة واحدة.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="link.html">ربط رقمك على واتساب</a>
+          <a class="btn btn--ghost" href="commands.html">تصفّح الأوامر</a>
+        </div>
+      </div>
+    </div>
+</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/logo.svg" alt="" width="40" height="40">
+            <span class="brand-text"><strong>QALLIX</strong><small>مساعد واتساب</small></span>
+          </a>
+          <p data-i18n="footer.tagline">مساعد واتساب يساعدك على تنزيل الوسائط وتشغيل الأوامر والرد على أسئلتك — دون تنزيل أي برنامج ودون إعداد تقني منك.</p>
+        </div>
+        <nav aria-labelledby="footer-pages">
+          <h2 id="footer-pages" data-i18n="footer.pages">الصفحات</h2>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="features.html">المميزات</a></li>
+            <li><a href="commands.html">الأوامر</a></li>
+            <li><a href="daily.html">الاستخدام اليومي</a></li>
+            <li><a href="faq.html">الأسئلة</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-more">
+          <h2 id="footer-more" data-i18n="footer.resources">المزيد</h2>
+          <ul>
+            <li><a href="contact.html">تواصل معنا</a></li>
+            <li><a href="privacy.html">الخصوصية</a></li>
+            <li><a href="terms.html">شروط الاستخدام</a></li>
+            <li><a href="link.html">ربط رقم واتساب</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 data-i18n="footer.contact">تواصل</h2>
+          <ul>
+            <li><a href="https://t.me/QALLIX.PRIME.BOT" rel="noopener">@QALLIX.PRIME.BOT</a></li>
+            <li><a href="link.html">ابدأ الربط الآن</a></li>
+            <li><span class="muted small">الرد خلال ساعات العمل</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 QALLIX · <span data-i18n="footer.rights">جميع الحقوق محفوظة</span></p>
+        <nav class="legal-links" aria-label="روابط قانونية">
+          <a href="privacy.html">الخصوصية</a>
+          <a href="terms.html">الشروط</a>
+          <a href="contact.html">الدعم</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <a class="to-top" href="#main" aria-label="العودة إلى الأعلى"><span class="ic ic-up" aria-hidden="true"></span></a>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
